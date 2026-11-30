@@ -28,3 +28,21 @@ m.addCommand("aeAnamorphic", "nuke.createNode(\"aeAnamorphic\")", icon="aeAnamor
 # 3D utilities
 m.addCommand("aePrefMaker", "nuke.createNode(\"aePrefMaker\")", icon="aePrefMaker_icon.png")
 m.addCommand("aeUVChart", "nuke.createNode(\"aeUVChart\")", icon="aeUVChart_icon.png")
+
+# BEGIN aeAtmos integration
+import os
+import nuke
+
+_atmos_here = os.path.dirname(os.path.abspath(__file__))
+for _atmos_relative in (("Atmos", "nuke"), ("aeTools", "Atmos", "nuke")):
+    _atmos_path = os.path.join(_atmos_here, *_atmos_relative)
+    if (os.path.isfile(os.path.join(_atmos_path, "aedryice_nuke.py"))
+            and os.path.isfile(os.path.join(_atmos_path, "resources", "aedryice_noise_atlas.exr"))):
+        _atmos_toolbar = nuke.toolbar("Nodes")
+        _atmos_menu = _atmos_toolbar.findItem("Aitor Echeveste")
+        if _atmos_menu is None:
+            _atmos_menu = _atmos_toolbar.addMenu("Aitor Echeveste", icon="AitorEchevesteNukeLogo.png")
+        if _atmos_menu.findItem("aeAtmos") is None:
+            _atmos_menu.addCommand("aeAtmos", "import aedryice_nuke; aedryice_nuke.create_aedryice()")
+        break
+# END aeAtmos integration
